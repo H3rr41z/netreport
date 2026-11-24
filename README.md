@@ -43,13 +43,7 @@ sudo netreport schedule remove
 
 `netreport run` necesita privilegios de root (por `-sU`/`-O` de Nmap), y
 `sudo` no hereda el `PATH` del venv activado, así que `sudo netreport ...`
-falla con "command not found". Usa `sudo .venv/bin/netreport ...`, o el
-atajo `./scan.sh`:
-
-```bash
-./scan.sh 192.168.7.5        # un host
-./scan.sh 192.168.7.0/24     # un rango CIDR completo (ver docs/usage.md)
-```
+falla con "command not found": usa `sudo .venv/bin/netreport ...`.
 
 Cada ejecución genera, en `output/`:
 

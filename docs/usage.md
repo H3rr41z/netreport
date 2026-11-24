@@ -11,8 +11,7 @@ netreport run --target 192.168.7.5 [--config config/config.yaml]
 
 `netreport run` necesita privilegios de root (por `-sU`/`-O` de Nmap).
 `sudo` no hereda el `PATH` de un venv activado, así que `sudo netreport ...`
-suele fallar con "command not found"; usa `sudo .venv/bin/netreport ...`, o
-el atajo `./scan.sh <target>` (equivalente, sin tener que recordar la ruta).
+suele fallar con "command not found": usa `sudo .venv/bin/netreport ...`.
 
 El objetivo debe estar en `allowed_targets` de `config.yaml`, o el comando
 se niega a ejecutar nada. `--target` también admite un rango CIDR
