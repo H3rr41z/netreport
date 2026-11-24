@@ -10,7 +10,7 @@ from netreport.domain.models import ExecutiveSummary, ScanResult, TechnicalRepor
 SYSTEM_PROMPT = (
     "Eres un analista de ciberseguridad. Recibes un resumen JSON de un escaneo "
     "de red (Nmap) y de una búsqueda activa de vulnerabilidades (Nuclei) sobre "
-    "una máquina de laboratorio, ya autorizada. Debes devolver ÚNICAMENTE un "
+    "uno o varios hosts de laboratorio, ya autorizados. Debes devolver ÚNICAMENTE un "
     "JSON que cumpla exactamente este esquema, sin texto fuera del JSON. "
     "TODO el texto libre que escribas dentro del JSON (business_impact, "
     "top_priorities, next_steps, methodology_notes, explanation, remediation, "

@@ -35,7 +35,9 @@ def _configure_logging(settings: Settings) -> None:
 
 @app.command()
 def run(
-    target: str = typer.Option(..., "--target", help="IP/host a escanear (en allowed_targets)."),
+    target: str = typer.Option(
+        ..., "--target", help="IP/host o rango CIDR a escanear (en allowed_targets)."
+    ),
     config: Path = typer.Option(DEFAULT_CONFIG, "--config", help="Ruta a config.yaml."),
 ):
     """Ejecuta una pasada completa: Nmap -> Nuclei -> resumen IA -> PDF x2 + JSON + XML."""

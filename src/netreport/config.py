@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import ipaddress
 from pathlib import Path
 
 import yaml
@@ -66,7 +67,27 @@ class AppConfig(BaseModel):
     logging: LoggingConfig = Field(default_factory=LoggingConfig)
 
     def is_target_allowed(self, target: str) -> bool:
-        return target in self.allowed_targets
+        """target puede ser un host/IP suelta o un rango CIDR ("10.0.205.0/24").
+        Un rango se admite si coincide tal cual con allowed_targets, o si queda
+        contenido en un rango ya permitido allí. Una IP suelta se admite si
+        coincide tal cual, o si cae dentro de un rango permitido."""
+        if target in self.allowed_targets:
+            return True
+
+        try:
+            target_network = ipaddress.ip_network(target, strict=False)
+        except ValueError:
+            return False
+
+        for allowed in self.allowed_targets:
+            try:
+                allowed_network = ipaddress.ip_network(allowed, strict=False)
+            except ValueError:
+                continue
+            if target_network.subnet_of(allowed_network):
+                return True
+
+        return False
 
 
 class Secrets(BaseSettings):

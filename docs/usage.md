@@ -10,7 +10,20 @@ netreport run --target 192.168.7.5 [--config config/config.yaml]
 ```
 
 El objetivo debe estar en `allowed_targets` de `config.yaml`, o el comando
-se niega a ejecutar nada.
+se niega a ejecutar nada. `--target` también admite un rango CIDR
+(`192.168.7.0/24`) si ese rango — o uno que lo contenga — está en
+`allowed_targets`; en ese caso Nmap escanea toda la red y el informe agrupa
+el inventario de puertos y los hallazgos por cada host detectado.
+
+```bash
+netreport run --target 192.168.7.0/24
+```
+
+Escanear un rango completo tarda mucho más que un host único (Nmap hace
+descubrimiento de host más 5 perfiles por cada IP activa, y Nuclei repite su
+análisis por cada host con puertos abiertos), así que resérvalo para redes
+pequeñas y de las que tengas autorización explícita para escanear por
+completo, no solo tu propio equipo.
 
 ## `netreport schedule install`
 

@@ -6,10 +6,12 @@ from netreport.stages.nmap import NmapStage
 FIXTURE = Path(__file__).parent / "fixtures" / "nmap_sample.xml"
 
 
-def test_merge_scan_into_host_parses_ports_and_os():
-    host = Host(address="192.168.7.5")
-    NmapStage._merge_scan_into_host(FIXTURE, host)
+def test_merge_scan_into_hosts_parses_ports_and_os():
+    hosts_by_address: dict[str, Host] = {}
+    NmapStage._merge_scan_into_hosts(FIXTURE, hosts_by_address)
 
+    assert list(hosts_by_address.keys()) == ["192.168.7.5"]
+    host = hosts_by_address["192.168.7.5"]
     assert host.os_guess == "Linux 5.X"
     assert len(host.ports) == 3
 
@@ -22,8 +24,9 @@ def test_merge_scan_into_host_parses_ports_and_os():
 
 
 def test_merge_scan_deduplicates_same_port_across_scans():
-    host = Host(address="192.168.7.5")
-    NmapStage._merge_scan_into_host(FIXTURE, host)
-    NmapStage._merge_scan_into_host(FIXTURE, host)
+    hosts_by_address: dict[str, Host] = {}
+    NmapStage._merge_scan_into_hosts(FIXTURE, hosts_by_address)
+    NmapStage._merge_scan_into_hosts(FIXTURE, hosts_by_address)
 
-    assert len(host.ports) == 3
+    assert len(hosts_by_address) == 1
+    assert len(hosts_by_address["192.168.7.5"].ports) == 3

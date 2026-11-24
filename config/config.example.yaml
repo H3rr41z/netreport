@@ -1,7 +1,10 @@
 # Copia a config/config.yaml y ajusta. config.yaml NO se sube al repo.
 
-# Única(s) IP/host autorizados a escanear. El pipeline rechaza cualquier
-# objetivo que no esté en esta lista, aunque se pida por --target.
+# Única(s) IP/host/rango autorizados a escanear. Admite tanto hosts sueltos
+# ("192.168.7.5") como rangos CIDR ("192.168.7.0/24"); un --target es válido
+# si coincide tal cual con una entrada, o si queda contenido en un rango ya
+# listado aquí. El pipeline rechaza cualquier objetivo que no cumpla esto,
+# aunque se pida por --target.
 allowed_targets:
   - "192.168.7.5"
 
