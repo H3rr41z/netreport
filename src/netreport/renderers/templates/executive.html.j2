@@ -6,17 +6,36 @@
 </head>
 <body>
 
-<div class="cover">
-  <h1>Informe ejecutivo de seguridad</h1>
-  <div class="meta">
-    Objetivo: {{ result.target }}<br>
-    Fecha: {{ result.started_at.strftime("%Y-%m-%d") }}<br>
-    Alcance: laboratorio autorizado, uso exclusivamente interno.
+<div class="cover-page">
+  <div class="cover-band">
+    <div class="cover-eyebrow">NetReport &middot; Evaluación de seguridad</div>
+    <h1 class="cover-title">Informe ejecutivo<br>de seguridad</h1>
+    <div class="cover-rule"></div>
+    <p class="cover-subtitle">Resultados del análisis y recomendaciones de alto nivel</p>
+  </div>
+  <div class="cover-meta">
+    <table>
+      <tr><td class="label">Objetivo</td><td class="value">{{ result.target }}</td></tr>
+      <tr><td class="label">Fecha</td><td class="value">{{ result.started_at.strftime("%Y-%m-%d") }}</td></tr>
+      <tr><td class="label">Nivel de riesgo</td><td class="value"><span class="badge {{ summary.executive.overall_risk.value }}">{{ summary.executive.overall_risk.value|upper }}</span></td></tr>
+    </table>
+    <div class="cover-contents">
+      <div class="item"><span class="n">01</span> Nivel de riesgo global e impacto en el negocio</div>
+      <div class="item"><span class="n">02</span> Prioridades de remediación</div>
+      <div class="item"><span class="n">03</span> Próximos pasos recomendados</div>
+    </div>
+    <div class="cover-scope">
+      Alcance: laboratorio autorizado, uso exclusivamente interno. Este informe no debe
+      distribuirse fuera de los destinatarios previstos.
+    </div>
   </div>
 </div>
 
 <h2>Nivel de riesgo global</h2>
-<p><span class="badge {{ summary.executive.overall_risk.value }}">{{ summary.executive.overall_risk.value|upper }}</span></p>
+<div class="risk-block">
+  <span class="badge {{ summary.executive.overall_risk.value }}">{{ summary.executive.overall_risk.value|upper }}</span>
+  <span class="risk-label">Riesgo global estimado a partir de los hallazgos detectados</span>
+</div>
 
 <h2>Impacto en el negocio</h2>
 <p>{{ summary.executive.business_impact }}</p>

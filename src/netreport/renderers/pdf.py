@@ -32,7 +32,7 @@ class PdfRenderer:
         exec_html = self._env.get_template("executive.html.j2").render(
             result=result, summary=summary, css=self._css
         )
-        HTML(string=exec_html).write_pdf(str(exec_path))
+        HTML(string=exec_html, base_url=str(_TEMPLATES_DIR)).write_pdf(str(exec_path))
 
         narratives_by_id = {n.finding_id: n for n in summary.technical.findings}
         tech_html = self._env.get_template("technical.html.j2").render(
@@ -43,6 +43,6 @@ class PdfRenderer:
             narratives_by_id=narratives_by_id,
             severity_counts=result.severity_counts(),
         )
-        HTML(string=tech_html).write_pdf(str(tech_path))
+        HTML(string=tech_html, base_url=str(_TEMPLATES_DIR)).write_pdf(str(tech_path))
 
         return [exec_path, tech_path]

@@ -6,19 +6,39 @@
 </head>
 <body>
 
-<div class="cover">
-  <h1>Informe técnico de seguridad</h1>
-  <div class="meta">
-    Objetivo: {{ result.target }}<br>
-    Fecha: {{ result.started_at.strftime("%Y-%m-%d") }}<br>
-    Alcance: laboratorio autorizado, uso exclusivamente interno.
+<div class="cover-page">
+  <div class="cover-band">
+    <div class="cover-eyebrow">NetReport &middot; Evaluación de seguridad</div>
+    <h1 class="cover-title">Informe técnico<br>de seguridad</h1>
+    <div class="cover-rule"></div>
+    <p class="cover-subtitle">Inventario de puertos, hallazgos y remediación detallada</p>
+  </div>
+  <div class="cover-meta">
+    <table>
+      <tr><td class="label">Objetivo</td><td class="value">{{ result.target }}</td></tr>
+      <tr><td class="label">Fecha</td><td class="value">{{ result.started_at.strftime("%Y-%m-%d") }}</td></tr>
+      <tr><td class="label">Hallazgos totales</td><td class="value">{{ severity_counts.values()|sum }}</td></tr>
+    </table>
+    <div class="cover-contents">
+      <div class="item"><span class="n">01</span> Resumen de hallazgos por severidad</div>
+      <div class="item"><span class="n">02</span> Inventario de puertos y servicios (Nmap)</div>
+      <div class="item"><span class="n">03</span> Hallazgos (Nuclei) y recomendaciones de remediación</div>
+      <div class="item"><span class="n">04</span> Fundamento del riesgo y metodología</div>
+    </div>
+    <div class="cover-scope">
+      Alcance: laboratorio autorizado, uso exclusivamente interno. Este informe no debe
+      distribuirse fuera de los destinatarios previstos.
+    </div>
   </div>
 </div>
 
 <h2>Resumen de hallazgos por severidad</h2>
 <div class="severity-counts">
 {% for sev, count in severity_counts.items() %}
-  <div><span class="count">{{ count }}</span>{{ sev|upper }}</div>
+  <div class="{{ sev }}">
+    <span class="count">{{ count }}</span>
+    <span class="label">{{ sev|upper }}</span>
+  </div>
 {% endfor %}
 </div>
 
@@ -42,12 +62,14 @@
 <h2>Hallazgos (Nuclei) y recomendaciones</h2>
 {% for finding in findings %}
 <div class="finding-block {{ finding.severity.value }}">
-  <strong>{{ finding.title }}</strong>
-  <span class="badge {{ finding.severity.value }}">{{ finding.severity.value|upper }}</span><br>
-  <span class="meta">Objetivo: {{ finding.target }}</span>
-  {% if finding.cwe_ids %}<br><span class="meta">CWE: {{ finding.cwe_ids|join(", ") }}</span>{% endif %}
-  {% if finding.cve_ids %}<br><span class="meta">CVE: {{ finding.cve_ids|join(", ") }}</span>{% endif %}
-  {% if finding.cvss_score %}<br><span class="meta">CVSS: {{ finding.cvss_score }}</span>{% endif %}
+  <span class="finding-title">{{ finding.title }}</span>
+  <span class="badge {{ finding.severity.value }}">{{ finding.severity.value|upper }}</span>
+  <span class="meta">
+    Objetivo: {{ finding.target }}
+    {% if finding.cwe_ids %}&middot; CWE: {{ finding.cwe_ids|join(", ") }}{% endif %}
+    {% if finding.cve_ids %}&middot; CVE: {{ finding.cve_ids|join(", ") }}{% endif %}
+    {% if finding.cvss_score %}&middot; CVSS: {{ finding.cvss_score }}{% endif %}
+  </span>
 
   {% set narrative = narratives_by_id.get(finding.id) %}
   {% if narrative %}
