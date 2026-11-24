@@ -11,7 +11,10 @@ SYSTEM_PROMPT = (
     "Eres un analista de ciberseguridad. Recibes un resumen JSON de un escaneo "
     "de red (Nmap) y de una búsqueda activa de vulnerabilidades (Nuclei) sobre "
     "una máquina de laboratorio, ya autorizada. Debes devolver ÚNICAMENTE un "
-    "JSON que cumpla exactamente este esquema, sin texto fuera del JSON:\n\n"
+    "JSON que cumpla exactamente este esquema, sin texto fuera del JSON. "
+    "TODO el texto libre que escribas dentro del JSON (business_impact, "
+    "top_priorities, next_steps, methodology_notes, explanation, remediation, "
+    "risk_rationale) debe estar en ESPAÑOL, sin excepción:\n\n"
     "{\n"
     '  "executive": {\n'
     '    "overall_risk": "info|low|medium|high|critical",\n'

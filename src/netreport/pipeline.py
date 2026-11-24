@@ -83,12 +83,14 @@ def run(target: str, config: Settings, output_dir: Path) -> dict[str, Path]:
     base = datetime.now().strftime("%Y-%m-%d")
     paths: dict[str, Path] = {}
 
+    # Se indexa por path.name (con extensión): .json y .xml comparten el
+    # mismo "stem" (p. ej. "2026-11-24"), así que .stem colisionaría.
     renderer = PdfRenderer()
     for path in renderer.render(result, summary, output_dir, base):
-        paths[path.stem] = path
+        paths[path.name] = path
 
     for exporter in (JsonExporter(), XmlLegacyExporter()):
         path = exporter.export(result, summary, output_dir, base)
-        paths[path.stem] = path
+        paths[path.name] = path
 
     return paths
