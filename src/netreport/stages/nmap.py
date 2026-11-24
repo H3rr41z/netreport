@@ -1,0 +1,110 @@
+"""Stage Nmap: migra ejecutar_escaneos() de execute.py. Cada escaneo se
+parsea directamente a Host/Port - no se concatenan los XML crudos."""
+
+from __future__ import annotations
+
+import logging
+import shutil
+import subprocess
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+from netreport.domain.models import Host, Port, ScanResult
+from netreport.ports import RunContext
+
+logger = logging.getLogger(__name__)
+
+
+class NmapNotFoundError(RuntimeError):
+    pass
+
+
+class NmapStage:
+    name = "nmap"
+
+    def run(self, ctx: RunContext, result: ScanResult) -> ScanResult:
+        if shutil.which("nmap") is None:
+            raise NmapNotFoundError("No se encuentra 'nmap' en el PATH.")
+
+        nmap_cfg = ctx.config.app.nmap
+        tmp_dir = ctx.output_dir / "_tmp_nmap"
+        tmp_dir.mkdir(parents=True, exist_ok=True)
+        host = Host(address=ctx.target)
+
+        for i, scan in enumerate(nmap_cfg.scans, start=1):
+            tmp_xml = tmp_dir / f"scan_{i}.xml"
+            cmd = ["nmap", *scan.args, "-T4", "-oX", str(tmp_xml), ctx.target]
+            logger.info("[%d/%d] %s: %s", i, len(nmap_cfg.scans), scan.title, " ".join(cmd))
+
+            try:
+                proc = subprocess.run(
+                    cmd,
+                    capture_output=True,
+                    text=True,
+                    timeout=nmap_cfg.timeout_seconds,
+                    stdin=subprocess.DEVNULL,
+                )
+            except subprocess.TimeoutExpired:
+                result.errors.append(f"nmap: tiempo agotado en '{scan.title}'")
+                continue
+
+            result.commands.append(" ".join(cmd))
+
+            if proc.returncode != 0 or not tmp_xml.exists():
+                result.errors.append(
+                    f"nmap: fallo en '{scan.title}': {proc.stderr.strip() or 'sin salida'}"
+                )
+                continue
+
+            try:
+                self._merge_scan_into_host(tmp_xml, host)
+            except ET.ParseError as e:
+                result.errors.append(f"nmap: XML no válido en '{scan.title}': {e}")
+            finally:
+                tmp_xml.unlink(missing_ok=True)
+
+        tmp_dir.rmdir()
+
+        if not host.ports and host.os_guess is None:
+            result.errors.append("nmap: ningún escaneo produjo resultados.")
+
+        result.hosts = [host]
+        return result
+
+    @staticmethod
+    def _merge_scan_into_host(xml_path: Path, host: Host) -> None:
+        root = ET.parse(xml_path).getroot()
+        host_el = root.find("host")
+        if host_el is None:
+            return
+
+        for port_el in host_el.findall("./ports/port"):
+            number = int(port_el.get("portid"))
+            protocol = port_el.get("protocol")
+            state_el = port_el.find("state")
+            state = state_el.get("state") if state_el is not None else "unknown"
+            service_el = port_el.find("service")
+            service = service_el.get("name") if service_el is not None else None
+            version = None
+            if service_el is not None:
+                parts = [service_el.get("product"), service_el.get("version")]
+                version = " ".join(p for p in parts if p) or None
+
+            existing = next(
+                (p for p in host.ports if p.number == number and p.protocol == protocol), None
+            )
+            if existing is not None:
+                host.ports.remove(existing)
+            host.ports.append(
+                Port(
+                    number=number,
+                    protocol=protocol,
+                    state=state,
+                    service=service,
+                    version=version,
+                )
+            )
+
+        os_el = host_el.find("./os/osmatch")
+        if os_el is not None and host.os_guess is None:
+            host.os_guess = os_el.get("name")

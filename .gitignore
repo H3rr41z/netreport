@@ -1,0 +1,27 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+
+# Secretos y configuración local
+.env
+config/config.yaml
+
+# Salidas de ejecuciones reales (contienen IPs y hallazgos reales)
+output/
+logs/
+xml/
+*.pdf
+*.xml
+!tests/fixtures/*.xml
+
+# Editor
+.execute.py.swp
+*.swp
+
+# Herramientas
+.ruff_cache/
+.pytest_cache/

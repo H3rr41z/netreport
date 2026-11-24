@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>{{ css }}</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>Informe ejecutivo de seguridad</h1>
+  <div class="meta">
+    Objetivo: {{ result.target }}<br>
+    Fecha: {{ result.started_at.strftime("%Y-%m-%d") }}<br>
+    Alcance: laboratorio autorizado, uso exclusivamente interno.
+  </div>
+</div>
+
+<h2>Nivel de riesgo global</h2>
+<p><span class="badge {{ summary.executive.overall_risk.value }}">{{ summary.executive.overall_risk.value|upper }}</span></p>
+
+<h2>Impacto en el negocio</h2>
+<p>{{ summary.executive.business_impact }}</p>
+
+<h2>Prioridades</h2>
+<ul>
+{% for item in summary.executive.top_priorities %}
+  <li>{{ item }}</li>
+{% endfor %}
+</ul>
+
+<h2>Próximos pasos recomendados</h2>
+<ul>
+{% for item in summary.executive.next_steps %}
+  <li>{{ item }}</li>
+{% endfor %}
+</ul>
+
+<div class="ai-notice">
+  El resumen ejecutivo de este informe ha sido redactado con asistencia de un
+  modelo de IA ({{ summary.generated_by }}) a partir de los datos reales del
+  escaneo. El detalle técnico completo está disponible en el informe técnico
+  correspondiente.
+</div>
+
+</body>
+</html>

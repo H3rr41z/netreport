@@ -1,0 +1,52 @@
+# Copia a config/config.yaml y ajusta. config.yaml NO se sube al repo.
+
+# Única(s) IP/host autorizados a escanear. El pipeline rechaza cualquier
+# objetivo que no esté en esta lista, aunque se pida por --target.
+allowed_targets:
+  - "192.168.7.5"
+
+nmap:
+  top_ports: 20
+  timeout_seconds: 1800
+  # Mismos 5 escaneos de la práctica original. "-T4" se añade siempre.
+  scans:
+    - title: "Descubrimiento de host por ARP (-PR)"
+      args: ["-PR", "--top-ports", "20"]
+    - title: "Puertos más usados en orden (--top-ports -r)"
+      args: ["--top-ports", "20", "-r"]
+    - title: "Puertos concretos y rangos (-p)"
+      args: ["-p", "21-25,80,443"]
+    - title: "Escaneo UDP de los puertos más usados (-sU)"
+      args: ["-sU", "--top-ports", "20"]
+    - title: "Detección de sistema operativo, verboso (-O -v)"
+      args: ["-O", "-v", "--top-ports", "20"]
+
+nuclei:
+  enabled: true
+  update_templates: true
+  severity: ["low", "medium", "high", "critical"]
+  rate_limit: 50          # peticiones/segundo (-rl)
+  timeout_seconds: 1800
+  # Detectado por `netreport doctor`; se fija aquí para no depender de la
+  # versión instalada en cada ejecución.
+  jsonl_flag: "-jsonl"
+
+summarizer:
+  # Orden de intento: groq -> gemini -> offline (si las anteriores fallan o no hay clave)
+  provider_order: ["groq", "gemini", "offline"]
+  groq:
+    # llama-3.3-70b-versatile se retiró en Groq el 2026-08-16; openai/gpt-oss-120b
+    # es el reemplazo recomendado oficialmente (console.groq.com/docs/deprecations).
+    model: "openai/gpt-oss-120b"
+  gemini:
+    model: "gemini-2.5-flash"
+  max_retries: 1
+
+renderer:
+  output_dir: "output"
+
+cron:
+  default_time: "19:00"
+
+logging:
+  dir: "logs"
