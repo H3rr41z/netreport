@@ -70,9 +70,12 @@ editable (`allowed_targets`, severidad de Nuclei, proveedores de IA) y una
 tabla de hallazgos con el resumen ejecutivo, todo en el navegador.
 
 ```bash
-pip install -e ".[web]"
 sudo .venv/bin/netreport web
 ```
+
+(`./scripts/install.sh` ya instala las dependencias de la web junto al
+resto; si instalaste manualmente con solo `pip install -e .`, añade
+`pip install -e ".[web]"` para habilitar este comando.)
 
 Por defecto solo escucha en `127.0.0.1` — no la expongas en red sin
 añadir autenticación (ver [docs/security.md](docs/security.md)).

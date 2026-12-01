@@ -14,7 +14,10 @@ fi
 echo "== Entorno virtual + paquete =="
 python3 -m venv .venv
 .venv/bin/pip install --upgrade pip
-.venv/bin/pip install -e ".[dev]"
+# [dev]: pytest/ruff. [web]: fastapi/uvicorn, solo necesarios para la GUI
+# web (`netreport web`); el CLI y la TUI (`netreport tui`) funcionan sin
+# ellos.
+.venv/bin/pip install -e ".[dev,web]"
 
 if [ ! -f config/config.yaml ]; then
     cp config/config.example.yaml config/config.yaml
