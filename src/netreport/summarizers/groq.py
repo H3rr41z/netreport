@@ -77,8 +77,11 @@ class GroqSummarizer:
                         "schema": strict_json_schema(),
                     },
                 },
-                # Sin presión de latencia (1 ejecución/día): se prioriza calidad.
-                "reasoning_effort": "high",
+                # reasoning_effort junto con response_format=json_schema (modo
+                # strict) causa fallos intermitentes de validación JSON en
+                # este modelo (400 json_validate_failed) con ciertos prompts
+                # reales - se omite para priorizar una respuesta válida sobre
+                # un razonamiento más largo.
                 "max_completion_tokens": 4096,
                 "temperature": 0.2,
             },
