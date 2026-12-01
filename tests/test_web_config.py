@@ -37,7 +37,7 @@ def test_apply_config_update_rejects_unknown_fields():
     except pydantic.ValidationError:
         pass
     else:
-        raise AssertionError("ConfigUpdateRequest no debería aceptar campos fuera del subset editable")
+        raise AssertionError("ConfigUpdateRequest no debería aceptar campos fuera del subset")
 
 
 def test_persist_app_config_writes_yaml_roundtrip(tmp_path):

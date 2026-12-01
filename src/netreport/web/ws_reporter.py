@@ -20,7 +20,16 @@ class WebSocketProgressReporter:
 
     def emit(self, event: ProgressEvent) -> None:
         payload = serialize_event(event)
-        asyncio.run_coroutine_threadsafe(self._broadcast(payload), self._loop)
+        coro = self._broadcast(payload)
+        try:
+            asyncio.run_coroutine_threadsafe(coro, self._loop)
+        except RuntimeError:
+            # El event loop ya se cerró (p.ej. Ctrl+C mientras el pipeline
+            # seguía corriendo en su propio hilo en segundo plano) - no hay
+            # nadie a quien notificar, y el pipeline no debe fallar por eso.
+            # Hay que cerrar la corrutina ya creada o Python avisa de que
+            # nunca se esperó (ResourceWarning).
+            coro.close()
 
     async def _broadcast(self, payload: dict) -> None:
         dead = []

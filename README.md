@@ -4,11 +4,16 @@
 
 <h1 align="center">netreport</h1>
 
-Pipeline de reconocimiento sobre una máquina de laboratorio autorizada:
-**Nmap** (inventario de puertos/servicios/SO) → **Nuclei** (búsqueda activa
-de vulnerabilidades, con CWE/CVE/CVSS verificados) → resumen con IA (Groq,
-con Gemini y un modo offline como fallback) → dos informes en **PDF**
-(ejecutivo y técnico), más exportación a JSON y a un XML heredado.
+Pipeline de reconocimiento sobre una máquina (o una red entera) de
+laboratorio autorizada: **Nmap** (inventario de puertos/servicios/SO) →
+**Nuclei** (búsqueda activa de vulnerabilidades, con CWE/CVE/CVSS
+verificados) → resumen con IA (Groq, con Gemini y un modo offline como
+fallback) → dos informes en **PDF** (ejecutivo y técnico), más exportación
+a JSON y a un XML heredado.
+
+Tres formas de usarlo sobre el mismo pipeline: **CLI** (una pasada y listo),
+**TUI** de terminal con progreso en vivo, y **GUI web** local con historial
+de escaneos y configuración editable.
 
 > Proyecto de laboratorio. Solo para escanear objetivos propios y
 > autorizados — ver [docs/security.md](docs/security.md).
@@ -32,29 +37,65 @@ cp .env.example .env                               # añade GROQ_API_KEY
 netreport doctor
 ```
 
-## Uso
+`netreport run`/`tui`/`web` necesitan privilegios de root (por `-sU`/`-O`
+de Nmap), y `sudo` no hereda el `PATH` del venv activado, así que
+`sudo netreport ...` falla con "command not found": usa
+`sudo .venv/bin/netreport ...` en todos los comandos de abajo.
+
+## Tres formas de usarlo
+
+### CLI — una pasada y listo
 
 ```bash
-# Una ejecución manual
-netreport run --target 192.168.7.5
+sudo .venv/bin/netreport run --target 192.168.7.5
 
-# Programar la ejecución diaria con cron (necesita sudo para -sU/-O de Nmap)
-sudo netreport schedule install --at 19:00 --target 192.168.7.5
-
-# Quitar la tarea de cron
-sudo netreport schedule remove
+# También admite un rango CIDR completo, no solo un host:
+sudo .venv/bin/netreport run --target 192.168.7.0/24
 ```
 
-`netreport run` necesita privilegios de root (por `-sU`/`-O` de Nmap), y
-`sudo` no hereda el `PATH` del venv activado, así que `sudo netreport ...`
-falla con "command not found": usa `sudo .venv/bin/netreport ...`.
+### TUI — progreso en vivo en la terminal
 
-Cada ejecución genera, en `output/`:
+Formulario + barra de progreso + contador de hallazgos por severidad +
+log técnico en vivo (stdout/stderr real de Nmap/Nuclei), sin salir de la
+terminal.
 
-- `AAAA-MM-DD-ejecutivo.pdf`
-- `AAAA-MM-DD-tecnico.pdf`
-- `AAAA-MM-DD.json`
-- `AAAA-MM-DD.xml` (formato heredado de la práctica original)
+```bash
+sudo .venv/bin/netreport tui
+```
+
+### GUI web — panel completo en el navegador
+
+Lo mismo que la TUI, más historial de escaneos pasados, configuración
+editable (`allowed_targets`, severidad de Nuclei, proveedores de IA) y una
+tabla de hallazgos con el resumen ejecutivo, todo en el navegador.
+
+```bash
+pip install -e ".[web]"
+sudo .venv/bin/netreport web
+```
+
+Por defecto solo escucha en `127.0.0.1` — no la expongas en red sin
+añadir autenticación (ver [docs/security.md](docs/security.md)).
+
+## Programar la ejecución diaria
+
+```bash
+sudo .venv/bin/netreport schedule install --at 19:00 --target 192.168.7.5
+sudo .venv/bin/netreport schedule remove
+```
+
+## Qué genera cada ejecución
+
+En `output/` (configurable en `renderer.output_dir`):
+
+- `AAAA-MM-DD-ejecutivo.pdf` — riesgo global, impacto, prioridades.
+- `AAAA-MM-DD-tecnico.pdf` — puertos/servicios, hallazgos con CWE/CVE/CVSS,
+  explicación y remediación, metodología.
+- `AAAA-MM-DD.json` — volcado completo, útil para comparar ejecuciones.
+- `AAAA-MM-DD.xml` — formato heredado de la práctica original.
+
+Ninguno de estos archivos se sube al repo (ver `.gitignore`): contienen
+IPs y hallazgos reales de tu laboratorio.
 
 Ver [docs/usage.md](docs/usage.md) y [docs/report-format.md](docs/report-format.md).
 
@@ -63,14 +104,15 @@ Ver [docs/usage.md](docs/usage.md) y [docs/report-format.md](docs/report-format.
 - [docs/architecture.md](docs/architecture.md) — patrones de diseño y por qué.
 - [docs/roadmap.md](docs/roadmap.md) — fases de desarrollo.
 - [docs/setup.md](docs/setup.md) — instalación detallada.
-- [docs/usage.md](docs/usage.md) — comandos del CLI.
-- [docs/security.md](docs/security.md) — alcance y autorización.
+- [docs/usage.md](docs/usage.md) — CLI, TUI y GUI web con ejemplos.
+- [docs/security.md](docs/security.md) — alcance, autorización y el matiz
+  de `allowed_targets` editable desde la web.
 - [docs/report-format.md](docs/report-format.md) — qué contiene cada PDF.
 
 ## Desarrollo
 
 ```bash
-pip install -e ".[dev]"
+pip install -e ".[dev,web]"
 ruff check .
 pytest
 ```

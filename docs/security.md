@@ -22,6 +22,20 @@ Esto no es una medida de seguridad contra un atacante — es una protección
 contra errores propios: un `--target` mal tecleado, un cron copiado a otra
 máquina, una IP de laboratorio que cambió sin actualizar la config.
 
+## `netreport web`: allowed_targets editable desde el navegador
+
+La pantalla de Configuración de la GUI web permite editar `allowed_targets`
+sin tocar `config.yaml` a mano. Esto es cómodo, pero cambia el modelo de
+amenaza: la allowlist deja de ser una barrera *fuera* del alcance de la
+propia aplicación — cualquiera con acceso a esa página puede autorizarse a
+sí mismo cualquier IP.
+
+Para un único usuario en su propia máquina (`127.0.0.1`, el valor por
+defecto de `--host`) esto es aceptable: si ya tienes acceso al proceso,
+también tendrías acceso a editar `config.yaml` directamente. **No lances
+`netreport web --host 0.0.0.0`** (exponerlo a la red) sin añadir
+autenticación antes — ahora mismo no la tiene.
+
 ## Datos generados
 
 Cada ejecución produce PDF, JSON y XML con IPs, puertos, servicios y

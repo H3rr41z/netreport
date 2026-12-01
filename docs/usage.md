@@ -29,6 +29,44 @@ análisis por cada host con puertos abiertos), así que resérvalo para redes
 pequeñas y de las que tengas autorización explícita para escanear por
 completo, no solo tu propio equipo.
 
+## `netreport tui`
+
+Interfaz interactiva de terminal (Textual): formulario para elegir objetivo
+y activar/desactivar Nuclei, barra de progreso con el paso actual, contador
+de hallazgos por severidad en vivo y un log técnico con el stdout/stderr
+real de Nmap/Nuclei mientras corren.
+
+```bash
+sudo .venv/bin/netreport tui
+```
+
+Mismo pipeline que `netreport run`, misma necesidad de `sudo`. Útil cuando
+quieres ver el progreso de un escaneo largo sin esperar al final en
+silencio.
+
+## `netreport web`
+
+GUI web local (FastAPI + WebSocket): mismo formulario y progreso en vivo
+que la TUI, pero en el navegador, más tres pantallas adicionales:
+
+- **Historial**: cada escaneo completado queda indexado con su objetivo,
+  fecha, conteo de hallazgos por severidad y enlaces de descarga.
+- **Configuración**: edita `allowed_targets`, la severidad mínima de
+  Nuclei, el límite de peticiones/segundo y el orden de proveedores de IA
+  directamente desde el navegador (persiste en `config.yaml`).
+- Al completar un escaneo, una tabla de hallazgos y un resumen ejecutivo
+  en pantalla, además de los PDF descargables.
+
+```bash
+pip install -e ".[web]"          # fastapi + uvicorn, solo si vas a usar la web
+sudo .venv/bin/netreport web     # abre el navegador en http://127.0.0.1:8765
+```
+
+Opciones: `--host`/`--port` para cambiar dónde escucha (por defecto solo
+`127.0.0.1`, nunca lo expongas en red sin añadir autenticación — ver
+[docs/security.md](security.md)), `--no-open-browser` si no quieres que
+abra la pestaña automáticamente.
+
 ## `netreport schedule install`
 
 Instala la ejecución diaria en el crontab (necesita `sudo` por los permisos
