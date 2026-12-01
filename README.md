@@ -102,14 +102,17 @@ sudo .venv/bin/netreport schedule remove
 
 En `output/` (configurable en `renderer.output_dir`):
 
-- `AAAA-MM-DD-ejecutivo.pdf` — riesgo global, impacto, prioridades.
-- `AAAA-MM-DD-tecnico.pdf` — puertos/servicios, hallazgos con CWE/CVE/CVSS,
+- `AAAA-MM-DDTHH-MM-SS-ejecutivo.pdf` — riesgo global, impacto, prioridades.
+- `AAAA-MM-DDTHH-MM-SS-tecnico.pdf` — puertos/servicios, hallazgos con CWE/CVE/CVSS,
   explicación y remediación, metodología.
-- `AAAA-MM-DD.json` — volcado completo, útil para comparar ejecuciones.
-- `AAAA-MM-DD.xml` — formato heredado de la práctica original.
+- `AAAA-MM-DDTHH-MM-SS.json` — volcado completo, útil para comparar ejecuciones.
+- `AAAA-MM-DDTHH-MM-SS.xml` — formato heredado de la práctica original.
 
-Ninguno de estos archivos se sube al repo (ver `.gitignore`): contienen
-IPs y hallazgos reales de tu laboratorio.
+El nombre incluye la hora exacta para que dos ejecuciones el mismo día no
+se pisen entre sí. Ninguno de estos archivos se sube al repo (ver
+`.gitignore`): contienen IPs y hallazgos reales de tu laboratorio — salvo
+los de [`examples/`](examples/), que son un informe real de ejemplo para
+poder ver el resultado sin ejecutar el pipeline.
 
 Ver [docs/usage.md](docs/usage.md) y [docs/report-format.md](docs/report-format.md).
 

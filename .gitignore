@@ -18,6 +18,8 @@ xml/
 *.pdf
 *.xml
 !tests/fixtures/*.xml
+!examples/*.pdf
+!examples/*.xml
 
 # Editor
 .execute.py.swp

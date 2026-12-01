@@ -98,10 +98,13 @@ En `output/` (configurable en `renderer.output_dir`):
 
 | Archivo | Contenido |
 |---|---|
-| `AAAA-MM-DD-ejecutivo.pdf` | Resumen para no técnicos: riesgo global, impacto, prioridades |
-| `AAAA-MM-DD-tecnico.pdf` | Puertos/servicios, hallazgos con CWE/CVE/CVSS, explicación y remediación, metodología |
-| `AAAA-MM-DD.json` | Volcado completo (`ScanResult` + `ReportBundle`), útil para comparar ejecuciones o depurar |
-| `AAAA-MM-DD.xml` | Formato heredado de la práctica original, derivado del mismo modelo de dominio |
+| `AAAA-MM-DDTHH-MM-SS-ejecutivo.pdf` | Resumen para no técnicos: riesgo global, impacto, prioridades |
+| `AAAA-MM-DDTHH-MM-SS-tecnico.pdf` | Puertos/servicios, hallazgos con CWE/CVE/CVSS, explicación y remediación, metodología |
+| `AAAA-MM-DDTHH-MM-SS.json` | Volcado completo (`ScanResult` + `ReportBundle`), útil para comparar ejecuciones o depurar |
+| `AAAA-MM-DDTHH-MM-SS.xml` | Formato heredado de la práctica original, derivado del mismo modelo de dominio |
+
+El nombre incluye la hora exacta para que dos ejecuciones el mismo día no
+se pisen entre sí.
 
 Ninguno de estos archivos se sube al repo (ver `.gitignore`): contienen IPs
 y hallazgos reales de tu laboratorio.

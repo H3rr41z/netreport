@@ -5,7 +5,7 @@ dato tabular o identificador viene del modelo de dominio (Nmap/Nuclei),
 nunca del texto de la IA** — el LLM solo aporta prosa (resumen, explicación,
 remediación, priorización).
 
-## Informe ejecutivo (`AAAA-MM-DD-ejecutivo.pdf`)
+## Informe ejecutivo (`AAAA-MM-DDTHH-MM-SS-ejecutivo.pdf`)
 
 Para una audiencia no técnica.
 
@@ -18,7 +18,7 @@ Para una audiencia no técnica.
 5. **Próximos pasos**: recomendaciones de alto nivel.
 6. **Aviso de contenido generado por IA**.
 
-## Informe técnico (`AAAA-MM-DD-tecnico.pdf`)
+## Informe técnico (`AAAA-MM-DDTHH-MM-SS-tecnico.pdf`)
 
 Para el equipo técnico.
 

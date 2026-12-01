@@ -1,0 +1,386 @@
+{
+  "scan_result": {
+    "target": "192.168.7.10",
+    "started_at": "2026-12-01T18:28:37.208010Z",
+    "hosts": [
+      {
+        "address": "192.168.7.10",
+        "os_guess": "OpenWrt 21.02 (Linux 5.4)",
+        "ports": [
+          {
+            "number": 24,
+            "protocol": "tcp",
+            "state": "closed",
+            "service": "priv-mail",
+            "version": null
+          },
+          {
+            "number": 53,
+            "protocol": "udp",
+            "state": "open|filtered",
+            "service": "domain",
+            "version": null
+          },
+          {
+            "number": 67,
+            "protocol": "udp",
+            "state": "open|filtered",
+            "service": "dhcps",
+            "version": null
+          },
+          {
+            "number": 68,
+            "protocol": "udp",
+            "state": "open|filtered",
+            "service": "dhcpc",
+            "version": null
+          },
+          {
+            "number": 69,
+            "protocol": "udp",
+            "state": "open|filtered",
+            "service": "tftp",
+            "version": null
+          },
+          {
+            "number": 123,
+            "protocol": "udp",
+            "state": "closed",
+            "service": "ntp",
+            "version": null
+          },
+          {
+            "number": 135,
+            "protocol": "udp",
+            "state": "closed",
+            "service": "msrpc",
+            "version": null
+          },
+          {
+            "number": 137,
+            "protocol": "udp",
+            "state": "closed",
+            "service": "netbios-ns",
+            "version": null
+          },
+          {
+            "number": 138,
+            "protocol": "udp",
+            "state": "open|filtered",
+            "service": "netbios-dgm",
+            "version": null
+          },
+          {
+            "number": 139,
+            "protocol": "udp",
+            "state": "closed",
+            "service": "netbios-ssn",
+            "version": null
+          },
+          {
+            "number": 161,
+            "protocol": "udp",
+            "state": "closed",
+            "service": "snmp",
+            "version": null
+          },
+          {
+            "number": 162,
+            "protocol": "udp",
+            "state": "closed",
+            "service": "snmptrap",
+            "version": null
+          },
+          {
+            "number": 445,
+            "protocol": "udp",
+            "state": "closed",
+            "service": "microsoft-ds",
+            "version": null
+          },
+          {
+            "number": 500,
+            "protocol": "udp",
+            "state": "closed",
+            "service": "isakmp",
+            "version": null
+          },
+          {
+            "number": 514,
+            "protocol": "udp",
+            "state": "closed",
+            "service": "syslog",
+            "version": null
+          },
+          {
+            "number": 520,
+            "protocol": "udp",
+            "state": "closed",
+            "service": "route",
+            "version": null
+          },
+          {
+            "number": 631,
+            "protocol": "udp",
+            "state": "closed",
+            "service": "ipp",
+            "version": null
+          },
+          {
+            "number": 1434,
+            "protocol": "udp",
+            "state": "open|filtered",
+            "service": "ms-sql-m",
+            "version": null
+          },
+          {
+            "number": 1900,
+            "protocol": "udp",
+            "state": "closed",
+            "service": "upnp",
+            "version": null
+          },
+          {
+            "number": 4500,
+            "protocol": "udp",
+            "state": "closed",
+            "service": "nat-t-ike",
+            "version": null
+          },
+          {
+            "number": 49152,
+            "protocol": "udp",
+            "state": "closed",
+            "service": null,
+            "version": null
+          },
+          {
+            "number": 21,
+            "protocol": "tcp",
+            "state": "open",
+            "service": "ftp",
+            "version": null
+          },
+          {
+            "number": 22,
+            "protocol": "tcp",
+            "state": "open",
+            "service": "ssh",
+            "version": null
+          },
+          {
+            "number": 23,
+            "protocol": "tcp",
+            "state": "closed",
+            "service": "telnet",
+            "version": null
+          },
+          {
+            "number": 25,
+            "protocol": "tcp",
+            "state": "closed",
+            "service": "smtp",
+            "version": null
+          },
+          {
+            "number": 53,
+            "protocol": "tcp",
+            "state": "closed",
+            "service": "domain",
+            "version": null
+          },
+          {
+            "number": 80,
+            "protocol": "tcp",
+            "state": "open",
+            "service": "http",
+            "version": null
+          },
+          {
+            "number": 110,
+            "protocol": "tcp",
+            "state": "closed",
+            "service": "pop3",
+            "version": null
+          },
+          {
+            "number": 111,
+            "protocol": "tcp",
+            "state": "closed",
+            "service": "rpcbind",
+            "version": null
+          },
+          {
+            "number": 135,
+            "protocol": "tcp",
+            "state": "closed",
+            "service": "msrpc",
+            "version": null
+          },
+          {
+            "number": 139,
+            "protocol": "tcp",
+            "state": "closed",
+            "service": "netbios-ssn",
+            "version": null
+          },
+          {
+            "number": 143,
+            "protocol": "tcp",
+            "state": "closed",
+            "service": "imap",
+            "version": null
+          },
+          {
+            "number": 443,
+            "protocol": "tcp",
+            "state": "closed",
+            "service": "https",
+            "version": null
+          },
+          {
+            "number": 445,
+            "protocol": "tcp",
+            "state": "closed",
+            "service": "microsoft-ds",
+            "version": null
+          },
+          {
+            "number": 993,
+            "protocol": "tcp",
+            "state": "closed",
+            "service": "imaps",
+            "version": null
+          },
+          {
+            "number": 995,
+            "protocol": "tcp",
+            "state": "closed",
+            "service": "pop3s",
+            "version": null
+          },
+          {
+            "number": 1723,
+            "protocol": "tcp",
+            "state": "closed",
+            "service": "pptp",
+            "version": null
+          },
+          {
+            "number": 3306,
+            "protocol": "tcp",
+            "state": "closed",
+            "service": "mysql",
+            "version": null
+          },
+          {
+            "number": 3389,
+            "protocol": "tcp",
+            "state": "closed",
+            "service": "ms-wbt-server",
+            "version": null
+          },
+          {
+            "number": 5900,
+            "protocol": "tcp",
+            "state": "closed",
+            "service": "vnc",
+            "version": null
+          },
+          {
+            "number": 8080,
+            "protocol": "tcp",
+            "state": "closed",
+            "service": "http-proxy",
+            "version": null
+          }
+        ]
+      }
+    ],
+    "findings": [
+      {
+        "source": "nuclei",
+        "id": "CVE-2023-48795",
+        "title": "OpenSSH Terrapin Attack - Detection",
+        "severity": "medium",
+        "target": "192.168.7.10:22",
+        "evidence": "['Vulnerable to Terrapin']",
+        "references": [
+          "https://github.com/RUB-NDS/Terrapin-Scanner",
+          "https://terrapin-attack.com/",
+          "http://packetstormsecurity.com/files/176280/Terrapin-SSH-Connection-Weakening.html",
+          "http://seclists.org/fulldisclosure/2024/Mar/21",
+          "http://www.openwall.com/lists/oss-security/2023/12/18/3"
+        ],
+        "cwe_ids": [
+          "cwe-354"
+        ],
+        "cve_ids": [
+          "cve-2023-48795"
+        ],
+        "cvss_score": 5.9,
+        "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N"
+      },
+      {
+        "source": "nuclei",
+        "id": "eol-openssh-debian",
+        "title": "EOL Debian OpenSSH - Detect",
+        "severity": "medium",
+        "target": "192.168.7.10:22",
+        "evidence": "['SSH-2.0-OpenSSH_7.9p1 Debian-10+deb10u2']",
+        "references": [
+          "https://endoflife.date/debian"
+        ],
+        "cwe_ids": [],
+        "cve_ids": [],
+        "cvss_score": null,
+        "cvss_vector": null
+      }
+    ],
+    "commands": [
+      "nmap -PR --top-ports 20 -T4 -oX output/_tmp_nmap/scan_1.xml 192.168.7.10",
+      "nmap --top-ports 20 -r -T4 -oX output/_tmp_nmap/scan_2.xml 192.168.7.10",
+      "nmap -p 21-25,80,443 -T4 -oX output/_tmp_nmap/scan_3.xml 192.168.7.10",
+      "nmap -sU --top-ports 20 -T4 -oX output/_tmp_nmap/scan_4.xml 192.168.7.10",
+      "nmap -O -v --top-ports 20 -T4 -oX output/_tmp_nmap/scan_5.xml 192.168.7.10",
+      "nuclei -l output/_tmp_nuclei_targets.txt -severity low,medium,high,critical -rl 200 -jsonl -o output/_tmp_nuclei_out.jsonl -silent"
+    ],
+    "errors": []
+  },
+  "report": {
+    "executive": {
+      "overall_risk": "medium",
+      "business_impact": "Una vulnerabilidad en el servicio SSH que permite ataques de tipo Terrapin podría permitir a un atacante obtener acceso remoto al dispositivo, comprometiendo la confidencialidad e integridad de la red interna y de los datos que transitan por ella.",
+      "top_priorities": [
+        "Mitigar la vulnerabilidad Terrapin en OpenSSH",
+        "Actualizar OpenSSH a una versión no vulnerable",
+        "Reemplazar componentes en fin de vida (Debian 10)",
+        "Reforzar la configuración y monitoreo del servicio SSH"
+      ],
+      "next_steps": [
+        "Aplicar parches o actualizar OpenSSH a la versión 8.9 o superior",
+        "Desactivar protocolos y cifrados débiles en la configuración de SSH",
+        "Implementar monitoreo de intentos de conexión sospechosos",
+        "Actualizar el sistema operativo a una versión soportada",
+        "Realizar pruebas de penetración para validar la mitigación"
+      ]
+    },
+    "technical": {
+      "methodology_notes": "Se ejecutaron varios escaneos con Nmap usando diferentes técnicas: ARP ping (-PR), escaneo de los 20 puertos más comunes, escaneo de puertos específicos (21-25,80,443), escaneo UDP, y detección de sistema operativo (-O). Los resultados se guardaron en archivos XML. Posteriormente, se utilizó Nuclei con la lista de objetivos para buscar vulnerabilidades de severidad baja, media, alta y crítica, generando la salida en formato JSONL.",
+      "findings": [
+        {
+          "finding_id": "CVE-2023-48795",
+          "explanation": "El escáner detectó que el servicio SSH en el puerto 22 es vulnerable al ataque Terrapin, según la evidencia \"Vulnerable to Terrapin\". Este ataque permite debilitar la conexión SSH y posibilitar la interceptación o manipulación de la sesión, comprometiendo la confidencialidad e integridad de la comunicación. Las referencias indican que la vulnerabilidad afecta a versiones de OpenSSH anteriores a la corrección publicada y que existen pruebas de concepto en los enlaces proporcionados.",
+          "remediation": "Actualizar OpenSSH a una versión que incluya la corrección del CVE-2023-48795 (por ejemplo, 8.9 o superior) y aplicar los parches de seguridad correspondientes. Además, revisar y reforzar la configuración de SSH deshabilitando algoritmos y cifrados débiles, y habilitar la autenticación basada en claves."
+        },
+        {
+          "finding_id": "eol-openssh-debian",
+          "explanation": "El banner del servidor SSH muestra \"SSH-2.0-OpenSSH_7.9p1 Debian-10+deb10u2\", lo que indica que el software proviene de Debian 10, una distribución que ha alcanzado su fin de vida. Al estar sin soporte, no recibe actualizaciones de seguridad, lo que incrementa la exposición a vulnerabilidades conocidas y desconocidas.",
+          "remediation": "Migrar el dispositivo a una versión de Debian con soporte activo (por ejemplo, Debian 11 o 12) o reemplazar el paquete OpenSSH por una versión más reciente proveniente de un repositorio mantenido. También se recomienda revisar y actualizar todas las dependencias del sistema para evitar componentes obsoletos."
+        }
+      ],
+      "risk_rationale": "El riesgo se considera medio porque se identificaron vulnerabilidades de nivel medio que permiten acceso remoto no autorizado y la presencia de software en fin de vida, lo que aumenta la superficie de ataque. No se detectaron vulnerabilidades críticas ni de alta severidad, pero la combinación de factores justifica una atención prioritaria."
+    },
+    "generated_by": "groq"
+  }
+}

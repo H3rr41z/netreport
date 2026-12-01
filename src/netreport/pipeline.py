@@ -98,7 +98,9 @@ def run(
     chain = build_summarizer_chain(config)
     summary = summarize_with_fallback(chain, result, reporter)
 
-    base = datetime.now().strftime("%Y-%m-%d")
+    # Con hora y segundos: dos ejecuciones el mismo día no deben pisarse
+    # los ficheros de salida (antes solo llevaba la fecha).
+    base = datetime.now().strftime("%Y-%m-%dT%H-%M-%S")
     paths: dict[str, Path] = {}
 
     # Se indexa por path.name (con extensión): .json y .xml comparten el

@@ -1,0 +1,105 @@
+<?xml version='1.0' encoding='utf-8'?>
+<netreport objetivo="192.168.7.10" fecha="2026-12-01">
+  <hosts>
+    <host direccion="192.168.7.10" sistema_operativo="OpenWrt 21.02 (Linux 5.4)">
+      <puerto numero="24" protocolo="tcp" estado="closed" servicio="priv-mail" version="" />
+      <puerto numero="53" protocolo="udp" estado="open|filtered" servicio="domain" version="" />
+      <puerto numero="67" protocolo="udp" estado="open|filtered" servicio="dhcps" version="" />
+      <puerto numero="68" protocolo="udp" estado="open|filtered" servicio="dhcpc" version="" />
+      <puerto numero="69" protocolo="udp" estado="open|filtered" servicio="tftp" version="" />
+      <puerto numero="123" protocolo="udp" estado="closed" servicio="ntp" version="" />
+      <puerto numero="135" protocolo="udp" estado="closed" servicio="msrpc" version="" />
+      <puerto numero="137" protocolo="udp" estado="closed" servicio="netbios-ns" version="" />
+      <puerto numero="138" protocolo="udp" estado="open|filtered" servicio="netbios-dgm" version="" />
+      <puerto numero="139" protocolo="udp" estado="closed" servicio="netbios-ssn" version="" />
+      <puerto numero="161" protocolo="udp" estado="closed" servicio="snmp" version="" />
+      <puerto numero="162" protocolo="udp" estado="closed" servicio="snmptrap" version="" />
+      <puerto numero="445" protocolo="udp" estado="closed" servicio="microsoft-ds" version="" />
+      <puerto numero="500" protocolo="udp" estado="closed" servicio="isakmp" version="" />
+      <puerto numero="514" protocolo="udp" estado="closed" servicio="syslog" version="" />
+      <puerto numero="520" protocolo="udp" estado="closed" servicio="route" version="" />
+      <puerto numero="631" protocolo="udp" estado="closed" servicio="ipp" version="" />
+      <puerto numero="1434" protocolo="udp" estado="open|filtered" servicio="ms-sql-m" version="" />
+      <puerto numero="1900" protocolo="udp" estado="closed" servicio="upnp" version="" />
+      <puerto numero="4500" protocolo="udp" estado="closed" servicio="nat-t-ike" version="" />
+      <puerto numero="49152" protocolo="udp" estado="closed" servicio="" version="" />
+      <puerto numero="21" protocolo="tcp" estado="open" servicio="ftp" version="" />
+      <puerto numero="22" protocolo="tcp" estado="open" servicio="ssh" version="" />
+      <puerto numero="23" protocolo="tcp" estado="closed" servicio="telnet" version="" />
+      <puerto numero="25" protocolo="tcp" estado="closed" servicio="smtp" version="" />
+      <puerto numero="53" protocolo="tcp" estado="closed" servicio="domain" version="" />
+      <puerto numero="80" protocolo="tcp" estado="open" servicio="http" version="" />
+      <puerto numero="110" protocolo="tcp" estado="closed" servicio="pop3" version="" />
+      <puerto numero="111" protocolo="tcp" estado="closed" servicio="rpcbind" version="" />
+      <puerto numero="135" protocolo="tcp" estado="closed" servicio="msrpc" version="" />
+      <puerto numero="139" protocolo="tcp" estado="closed" servicio="netbios-ssn" version="" />
+      <puerto numero="143" protocolo="tcp" estado="closed" servicio="imap" version="" />
+      <puerto numero="443" protocolo="tcp" estado="closed" servicio="https" version="" />
+      <puerto numero="445" protocolo="tcp" estado="closed" servicio="microsoft-ds" version="" />
+      <puerto numero="993" protocolo="tcp" estado="closed" servicio="imaps" version="" />
+      <puerto numero="995" protocolo="tcp" estado="closed" servicio="pop3s" version="" />
+      <puerto numero="1723" protocolo="tcp" estado="closed" servicio="pptp" version="" />
+      <puerto numero="3306" protocolo="tcp" estado="closed" servicio="mysql" version="" />
+      <puerto numero="3389" protocolo="tcp" estado="closed" servicio="ms-wbt-server" version="" />
+      <puerto numero="5900" protocolo="tcp" estado="closed" servicio="vnc" version="" />
+      <puerto numero="8080" protocolo="tcp" estado="closed" servicio="http-proxy" version="" />
+    </host>
+  </hosts>
+  <hallazgos>
+    <hallazgo id="CVE-2023-48795" fuente="nuclei" severidad="medium" objetivo="192.168.7.10:22">
+      <titulo>OpenSSH Terrapin Attack - Detection</titulo>
+      <cwe>cwe-354</cwe>
+      <cve>cve-2023-48795</cve>
+      <cvss>5.9</cvss>
+      <evidencia>['Vulnerable to Terrapin']</evidencia>
+      <referencias>
+        <referencia>https://github.com/RUB-NDS/Terrapin-Scanner</referencia>
+        <referencia>https://terrapin-attack.com/</referencia>
+        <referencia>http://packetstormsecurity.com/files/176280/Terrapin-SSH-Connection-Weakening.html</referencia>
+        <referencia>http://seclists.org/fulldisclosure/2024/Mar/21</referencia>
+        <referencia>http://www.openwall.com/lists/oss-security/2023/12/18/3</referencia>
+      </referencias>
+      <explicacion>El escáner detectó que el servicio SSH en el puerto 22 es vulnerable al ataque Terrapin, según la evidencia "Vulnerable to Terrapin". Este ataque permite debilitar la conexión SSH y posibilitar la interceptación o manipulación de la sesión, comprometiendo la confidencialidad e integridad de la comunicación. Las referencias indican que la vulnerabilidad afecta a versiones de OpenSSH anteriores a la corrección publicada y que existen pruebas de concepto en los enlaces proporcionados.</explicacion>
+      <remediacion>Actualizar OpenSSH a una versión que incluya la corrección del CVE-2023-48795 (por ejemplo, 8.9 o superior) y aplicar los parches de seguridad correspondientes. Además, revisar y reforzar la configuración de SSH deshabilitando algoritmos y cifrados débiles, y habilitar la autenticación basada en claves.</remediacion>
+    </hallazgo>
+    <hallazgo id="eol-openssh-debian" fuente="nuclei" severidad="medium" objetivo="192.168.7.10:22">
+      <titulo>EOL Debian OpenSSH - Detect</titulo>
+      <evidencia>['SSH-2.0-OpenSSH_7.9p1 Debian-10+deb10u2']</evidencia>
+      <referencias>
+        <referencia>https://endoflife.date/debian</referencia>
+      </referencias>
+      <explicacion>El banner del servidor SSH muestra "SSH-2.0-OpenSSH_7.9p1 Debian-10+deb10u2", lo que indica que el software proviene de Debian 10, una distribución que ha alcanzado su fin de vida. Al estar sin soporte, no recibe actualizaciones de seguridad, lo que incrementa la exposición a vulnerabilidades conocidas y desconocidas.</explicacion>
+      <remediacion>Migrar el dispositivo a una versión de Debian con soporte activo (por ejemplo, Debian 11 o 12) o reemplazar el paquete OpenSSH por una versión más reciente proveniente de un repositorio mantenido. También se recomienda revisar y actualizar todas las dependencias del sistema para evitar componentes obsoletos.</remediacion>
+    </hallazgo>
+  </hallazgos>
+  <resumen generado_por="groq">
+    <riesgo_global>medium</riesgo_global>
+    <impacto_negocio>Una vulnerabilidad en el servicio SSH que permite ataques de tipo Terrapin podría permitir a un atacante obtener acceso remoto al dispositivo, comprometiendo la confidencialidad e integridad de la red interna y de los datos que transitan por ella.</impacto_negocio>
+    <prioridades>
+      <prioridad>Mitigar la vulnerabilidad Terrapin en OpenSSH</prioridad>
+      <prioridad>Actualizar OpenSSH a una versión no vulnerable</prioridad>
+      <prioridad>Reemplazar componentes en fin de vida (Debian 10)</prioridad>
+      <prioridad>Reforzar la configuración y monitoreo del servicio SSH</prioridad>
+    </prioridades>
+    <proximos_pasos>
+      <paso>Aplicar parches o actualizar OpenSSH a la versión 8.9 o superior</paso>
+      <paso>Desactivar protocolos y cifrados débiles en la configuración de SSH</paso>
+      <paso>Implementar monitoreo de intentos de conexión sospechosos</paso>
+      <paso>Actualizar el sistema operativo a una versión soportada</paso>
+      <paso>Realizar pruebas de penetración para validar la mitigación</paso>
+    </proximos_pasos>
+    <fundamento_riesgo>El riesgo se considera medio porque se identificaron vulnerabilidades de nivel medio que permiten acceso remoto no autorizado y la presencia de software en fin de vida, lo que aumenta la superficie de ataque. No se detectaron vulnerabilidades críticas ni de alta severidad, pero la combinación de factores justifica una atención prioritaria.</fundamento_riesgo>
+  </resumen>
+  <metodologia>
+    <notas>Se ejecutaron varios escaneos con Nmap usando diferentes técnicas: ARP ping (-PR), escaneo de los 20 puertos más comunes, escaneo de puertos específicos (21-25,80,443), escaneo UDP, y detección de sistema operativo (-O). Los resultados se guardaron en archivos XML. Posteriormente, se utilizó Nuclei con la lista de objetivos para buscar vulnerabilidades de severidad baja, media, alta y crítica, generando la salida en formato JSONL.</notas>
+    <comandos_ejecutados>
+      <comando>nmap -PR --top-ports 20 -T4 -oX output/_tmp_nmap/scan_1.xml 192.168.7.10</comando>
+      <comando>nmap --top-ports 20 -r -T4 -oX output/_tmp_nmap/scan_2.xml 192.168.7.10</comando>
+      <comando>nmap -p 21-25,80,443 -T4 -oX output/_tmp_nmap/scan_3.xml 192.168.7.10</comando>
+      <comando>nmap -sU --top-ports 20 -T4 -oX output/_tmp_nmap/scan_4.xml 192.168.7.10</comando>
+      <comando>nmap -O -v --top-ports 20 -T4 -oX output/_tmp_nmap/scan_5.xml 192.168.7.10</comando>
+      <comando>nuclei -l output/_tmp_nuclei_targets.txt -severity low,medium,high,critical -rl 200 -jsonl -o output/_tmp_nuclei_out.jsonl -silent</comando>
+    </comandos_ejecutados>
+  </metodologia>
+  <errores />
+</netreport>
