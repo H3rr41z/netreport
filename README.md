@@ -134,6 +134,8 @@ para el porqué de cada decisión.
 - [docs/security.md](docs/security.md) — alcance, autorización y el matiz
   de `allowed_targets` editable desde la web.
 - [docs/report-format.md](docs/report-format.md) — qué contiene cada PDF.
+- [examples/](examples/) — informe real de ejemplo (PDF ejecutivo y técnico,
+  JSON y XML) para ver el resultado sin instalar ni ejecutar nada.
 
 ## Desarrollo
 
