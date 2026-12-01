@@ -82,7 +82,9 @@ class GroqSummarizer:
                 # este modelo (400 json_validate_failed) con ciertos prompts
                 # reales - se omite para priorizar una respuesta válida sobre
                 # un razonamiento más largo.
-                "max_completion_tokens": 4096,
+                # Explicaciones y remediaciones ahora piden más profundidad
+                # (mecanismo técnico, pasos de remediación) por hallazgo.
+                "max_completion_tokens": 8192,
                 "temperature": 0.2,
             },
             timeout=self._timeout,

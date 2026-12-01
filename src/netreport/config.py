@@ -40,7 +40,7 @@ class SummarizerConfig(BaseModel):
     provider_order: list[str] = Field(default_factory=lambda: ["groq", "gemini", "offline"])
     groq: GroqModelConfig = Field(default_factory=GroqModelConfig)
     gemini: GeminiModelConfig = Field(default_factory=GeminiModelConfig)
-    max_retries: int = 1
+    max_retries: int = 2
 
 
 class RendererConfig(BaseModel):

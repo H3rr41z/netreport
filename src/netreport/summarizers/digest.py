@@ -39,8 +39,16 @@ SYSTEM_PROMPT = (
     "- Para 'methodology_notes', describe la metodología usando los comandos reales "
     "de 'commands_executed' que recibes en los datos - no escribas una metodología "
     "genérica si tienes los comandos exactos delante.\n"
-    "- Para la 'explanation' y 'remediation' de cada hallazgo, apóyate en su 'evidence' "
-    "y 'references' si están presentes en los datos, en vez de generalizar.\n"
+    "- Para la 'explanation' de cada hallazgo: explica el mecanismo técnico real del "
+    "problema (qué puede hacer un atacante y cómo, paso a paso si aplica) apoyándote en "
+    "'evidence' y 'references' si están presentes - nunca una descripción superficial "
+    "tipo resumen de una sola frase. Relaciona el hallazgo con el contexto real del host "
+    "(sistema operativo, otros puertos/servicios abiertos en los mismos datos) en vez de "
+    "una explicación genérica del CVE que valdría para cualquier host.\n"
+    "- Para la 'remediation' de cada hallazgo: da una lista de pasos concretos y "
+    "ordenados (verificar versión actual, aplicar el parche o cambio de configuración "
+    "específico, reiniciar el servicio, verificar el resultado) - nunca una frase única "
+    "y vaga como 'actualizar el software'.\n"
     "- Si un dato no está disponible, dilo explícitamente en el texto, no lo rellenes."
 )
 

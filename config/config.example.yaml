@@ -43,7 +43,10 @@ summarizer:
     model: "openai/gpt-oss-120b"
   gemini:
     model: "gemini-2.5-flash"
-  max_retries: 1
+  # 2: el modo json_schema "strict" de Groq falla de forma intermitente (no
+  # determinista) con prompts reales más largos, 1 solo reintento a veces no
+  # bastaba.
+  max_retries: 2
 
 renderer:
   output_dir: "output"
