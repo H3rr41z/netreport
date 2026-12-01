@@ -1,4 +1,8 @@
-# netreport
+<p align="center">
+  <img src="docs/assets/logo.svg" alt="netreport" width="96" height="96">
+</p>
+
+<h1 align="center">netreport</h1>
 
 Pipeline de reconocimiento sobre una máquina de laboratorio autorizada:
 **Nmap** (inventario de puertos/servicios/SO) → **Nuclei** (búsqueda activa
