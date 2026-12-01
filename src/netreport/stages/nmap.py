@@ -10,12 +10,13 @@ from __future__ import annotations
 
 import logging
 import shutil
-import subprocess
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from netreport.domain.models import Host, Port, ScanResult
 from netreport.ports import RunContext
+from netreport.progress import StageFinished, StageStarted, SubprocessLine
+from netreport.subprocess_stream import run_streaming
 
 logger = logging.getLogger(__name__)
 
@@ -35,29 +36,35 @@ class NmapStage:
         tmp_dir = ctx.output_dir / "_tmp_nmap"
         tmp_dir.mkdir(parents=True, exist_ok=True)
         hosts_by_address: dict[str, Host] = {}
+        total = len(nmap_cfg.scans)
 
         for i, scan in enumerate(nmap_cfg.scans, start=1):
             tmp_xml = tmp_dir / f"scan_{i}.xml"
             cmd = ["nmap", *scan.args, "-T4", "-oX", str(tmp_xml), ctx.target]
-            logger.info("[%d/%d] %s: %s", i, len(nmap_cfg.scans), scan.title, " ".join(cmd))
+            logger.info("[%d/%d] %s: %s", i, total, scan.title, " ".join(cmd))
+            ctx.reporter.emit(
+                StageStarted(stage=self.name, label=scan.title, step=i, total_steps=total)
+            )
 
-            try:
-                proc = subprocess.run(
-                    cmd,
-                    capture_output=True,
-                    text=True,
-                    timeout=nmap_cfg.timeout_seconds,
-                    stdin=subprocess.DEVNULL,
-                )
-            except subprocess.TimeoutExpired:
+            def on_line(stream: str, line: str, stage: str = self.name) -> None:
+                ctx.reporter.emit(SubprocessLine(stage=stage, stream=stream, line=line))
+
+            proc = run_streaming(cmd, timeout=nmap_cfg.timeout_seconds, on_line=on_line)
+
+            if proc.timed_out:
                 result.errors.append(f"nmap: tiempo agotado en '{scan.title}'")
+                ctx.reporter.emit(
+                    StageFinished(stage=self.name, label=scan.title, ok=False, detail="timeout")
+                )
                 continue
 
             result.commands.append(" ".join(cmd))
 
             if proc.returncode != 0 or not tmp_xml.exists():
-                result.errors.append(
-                    f"nmap: fallo en '{scan.title}': {proc.stderr.strip() or 'sin salida'}"
+                detail = "\n".join(proc.stderr_tail) or "sin salida"
+                result.errors.append(f"nmap: fallo en '{scan.title}': {detail}")
+                ctx.reporter.emit(
+                    StageFinished(stage=self.name, label=scan.title, ok=False, detail=detail)
                 )
                 continue
 
@@ -65,8 +72,14 @@ class NmapStage:
                 self._merge_scan_into_hosts(tmp_xml, hosts_by_address)
             except ET.ParseError as e:
                 result.errors.append(f"nmap: XML no válido en '{scan.title}': {e}")
+                ctx.reporter.emit(
+                    StageFinished(stage=self.name, label=scan.title, ok=False, detail=str(e))
+                )
+                continue
             finally:
                 tmp_xml.unlink(missing_ok=True)
+
+            ctx.reporter.emit(StageFinished(stage=self.name, label=scan.title, ok=True))
 
         tmp_dir.rmdir()
 

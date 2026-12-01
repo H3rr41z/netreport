@@ -20,16 +20,22 @@ def _load_settings(config_path: Path) -> Settings:
     return Settings.load(config_path)
 
 
-def _configure_logging(settings: Settings) -> None:
+def _configure_logging(settings: Settings, *, tui_mode: bool = False) -> None:
     log_dir = Path(settings.app.logging.dir)
     log_dir.mkdir(parents=True, exist_ok=True)
+    handlers: list[logging.Handler] = [
+        logging.FileHandler(log_dir / "netreport.log", encoding="utf-8")
+    ]
+    if not tui_mode:
+        # StreamHandler() escribe a stderr: dentro de la TUI (Textual toma
+        # control total de la pantalla) eso rompería el renderizado. El
+        # log de archivo sigue intacto; la TUI ya muestra su propio panel
+        # de progreso en vivo.
+        handlers.append(logging.StreamHandler())
     logging.basicConfig(
         level=logging.INFO,
         format="%(asctime)s [%(levelname)s] %(message)s",
-        handlers=[
-            logging.FileHandler(log_dir / "netreport.log", encoding="utf-8"),
-            logging.StreamHandler(),
-        ],
+        handlers=handlers,
     )
 
 
@@ -105,6 +111,45 @@ def doctor(config: Path = typer.Option(DEFAULT_CONFIG, "--config")):
         raise typer.Exit(code=1)
 
     typer.echo("Todo correcto.")
+
+
+@app.command()
+def tui(
+    config: Path = typer.Option(DEFAULT_CONFIG, "--config", help="Ruta a config.yaml."),
+):
+    """Lanza la interfaz interactiva (Textual) para configurar y ejecutar un escaneo."""
+    settings = _load_settings(config)
+    _configure_logging(settings, tui_mode=True)
+    out_dir = Path(settings.app.renderer.output_dir)
+
+    from netreport.tui.app import NetReportApp
+
+    NetReportApp(settings=settings, output_dir=out_dir).run()
+
+
+@app.command()
+def web(
+    host: str = typer.Option("127.0.0.1", "--host", help="Interfaz de escucha."),
+    port: int = typer.Option(8765, "--port"),
+    config: Path = typer.Option(DEFAULT_CONFIG, "--config"),
+    open_browser: bool = typer.Option(True, "--open-browser/--no-open-browser"),
+):
+    """Lanza la GUI web local (FastAPI + WebSocket) sobre el mismo pipeline."""
+    settings = _load_settings(config)
+    _configure_logging(settings)
+
+    import uvicorn
+
+    from netreport.web.app import create_app
+
+    app_instance = create_app(settings, config)
+    url = f"http://{host}:{port}"
+    typer.echo(f"netreport web escuchando en {url}")
+    if open_browser:
+        import webbrowser
+
+        webbrowser.open(url)
+    uvicorn.run(app_instance, host=host, port=port, log_level="info")
 
 
 if __name__ == "__main__":

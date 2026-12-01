@@ -3,11 +3,12 @@ vive en stages/, summarizers/, renderers/ o exporters/."""
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Protocol
 
 from netreport.domain.models import ReportBundle, ScanResult
+from netreport.progress import NullProgressReporter, ProgressReporter
 
 
 @dataclass
@@ -15,6 +16,7 @@ class RunContext:
     target: str
     output_dir: Path
     config: Settings  # noqa: F821 - import real evitado para no crear ciclo
+    reporter: ProgressReporter = field(default_factory=NullProgressReporter)
 
 
 class Stage(Protocol):

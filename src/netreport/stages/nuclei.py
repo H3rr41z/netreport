@@ -7,11 +7,12 @@ from __future__ import annotations
 import json
 import logging
 import shutil
-import subprocess
 from pathlib import Path
 
 from netreport.domain.models import Finding, ScanResult, Severity
 from netreport.ports import RunContext
+from netreport.progress import FindingsUpdated, StageFinished, StageStarted, SubprocessLine
+from netreport.subprocess_stream import run_streaming
 
 logger = logging.getLogger(__name__)
 
@@ -44,13 +45,14 @@ class NucleiStage:
             result.errors.append("nuclei: no hay puertos abiertos sobre los que escanear.")
             return result
 
+        def on_line(stream: str, line: str) -> None:
+            ctx.reporter.emit(SubprocessLine(stage=self.name, stream=stream, line=line))
+
         if cfg.update_templates:
-            subprocess.run(
-                ["nuclei", "-ut"],
-                capture_output=True,
-                text=True,
-                timeout=300,
-                stdin=subprocess.DEVNULL,
+            ctx.reporter.emit(StageStarted(stage=self.name, label="Actualizando plantillas"))
+            run_streaming(["nuclei", "-ut"], timeout=300, on_line=on_line)
+            ctx.reporter.emit(
+                StageFinished(stage=self.name, label="Actualizando plantillas", ok=True)
             )
 
         targets_file = ctx.output_dir / "_tmp_nuclei_targets.txt"
@@ -72,23 +74,28 @@ class NucleiStage:
         ]
         logger.info("nuclei: %s", " ".join(cmd))
 
-        try:
-            subprocess.run(
-                cmd,
-                capture_output=True,
-                text=True,
-                timeout=cfg.timeout_seconds,
-                stdin=subprocess.DEVNULL,
-            )
-            result.commands.append(" ".join(cmd))
-        except subprocess.TimeoutExpired:
+        label = f"Buscando vulnerabilidades en {len(targets)} puerto(s) abierto(s)"
+        ctx.reporter.emit(StageStarted(stage=self.name, label=label))
+
+        proc = run_streaming(cmd, timeout=cfg.timeout_seconds, on_line=on_line)
+
+        if proc.timed_out:
             result.errors.append("nuclei: tiempo agotado durante el escaneo.")
-        finally:
-            targets_file.unlink(missing_ok=True)
+            ctx.reporter.emit(
+                StageFinished(stage=self.name, label=label, ok=False, detail="timeout")
+            )
+        else:
+            result.commands.append(" ".join(cmd))
+            ctx.reporter.emit(StageFinished(stage=self.name, label=label, ok=True))
+        targets_file.unlink(missing_ok=True)
 
         if out_file.exists():
             result.findings.extend(self._parse_jsonl(out_file))
             out_file.unlink(missing_ok=True)
+
+        ctx.reporter.emit(
+            FindingsUpdated(severity_counts=result.severity_counts(), total=len(result.findings))
+        )
 
         return result
 

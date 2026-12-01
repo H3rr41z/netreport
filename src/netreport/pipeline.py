@@ -9,6 +9,12 @@ from netreport.domain.models import ReportBundle, ScanResult
 from netreport.exporters.json_exporter import JsonExporter
 from netreport.exporters.xml_legacy import XmlLegacyExporter
 from netreport.ports import RunContext, Stage, Summarizer
+from netreport.progress import (
+    NullProgressReporter,
+    ProgressReporter,
+    SummaryFinished,
+    SummaryStarted,
+)
 from netreport.renderers.pdf import PdfRenderer
 from netreport.stages.nmap import NmapStage
 from netreport.stages.nuclei import NucleiStage
@@ -43,19 +49,31 @@ def build_summarizer_chain(config: Settings) -> list[Summarizer]:
     return chain
 
 
-def summarize_with_fallback(chain: list[Summarizer], result: ScanResult) -> ReportBundle:
+def summarize_with_fallback(
+    chain: list[Summarizer], result: ScanResult, reporter: ProgressReporter
+) -> ReportBundle:
     last_error: Exception | None = None
     for summarizer in chain:
+        reporter.emit(SummaryStarted(provider_hint=summarizer.name))
         try:
             logger.info("Generando resumen con '%s'...", summarizer.name)
-            return summarizer.summarize(result)
+            summary = summarizer.summarize(result)
+            reporter.emit(SummaryFinished(provider=summarizer.name, ok=True))
+            return summary
         except Exception as e:  # cualquier fallo del proveedor -> probar el siguiente
             logger.warning("Summarizer '%s' falló: %s", summarizer.name, e)
+            reporter.emit(SummaryFinished(provider=summarizer.name, ok=False))
             last_error = e
     raise RuntimeError(f"Todos los summarizers fallaron: {last_error}")
 
 
-def run(target: str, config: Settings, output_dir: Path) -> dict[str, Path]:
+def run(
+    target: str,
+    config: Settings,
+    output_dir: Path,
+    reporter: ProgressReporter | None = None,
+) -> dict[str, Path]:
+    reporter = reporter or NullProgressReporter()
     if not config.app.is_target_allowed(target):
         raise TargetNotAllowedError(
             f"'{target}' no está en allowed_targets de config.yaml. "
@@ -63,7 +81,7 @@ def run(target: str, config: Settings, output_dir: Path) -> dict[str, Path]:
         )
 
     output_dir.mkdir(parents=True, exist_ok=True)
-    ctx = RunContext(target=target, output_dir=output_dir, config=config)
+    ctx = RunContext(target=target, output_dir=output_dir, config=config, reporter=reporter)
     result = ScanResult(target=target, started_at=datetime.now(UTC))
 
     stages: list[Stage] = [NmapStage()]
@@ -78,7 +96,7 @@ def run(target: str, config: Settings, output_dir: Path) -> dict[str, Path]:
             logger.exception("Fallo en stage '%s'", stage.name)
 
     chain = build_summarizer_chain(config)
-    summary = summarize_with_fallback(chain, result)
+    summary = summarize_with_fallback(chain, result, reporter)
 
     base = datetime.now().strftime("%Y-%m-%d")
     paths: dict[str, Path] = {}
