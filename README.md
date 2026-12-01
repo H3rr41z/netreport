@@ -4,6 +4,12 @@
 
 <h1 align="center">netreport</h1>
 
+<p align="center">
+  <img src="https://img.shields.io/badge/python-3.11%2B-blue" alt="Python 3.11+">
+  <img src="https://img.shields.io/badge/tests-72%20passing-brightgreen" alt="72 tests passing">
+  <img src="https://img.shields.io/badge/license-MIT-lightgrey" alt="MIT license">
+</p>
+
 Pipeline de reconocimiento sobre una máquina (o una red entera) de
 laboratorio autorizada: **Nmap** (inventario de puertos/servicios/SO) →
 **Nuclei** (búsqueda activa de vulnerabilidades, con CWE/CVE/CVSS
@@ -18,14 +24,15 @@ de escaneos y configuración editable.
 > Proyecto de laboratorio. Solo para escanear objetivos propios y
 > autorizados — ver [docs/security.md](docs/security.md).
 
-## Por qué existe
+## Contenido
 
-Sustituye a un script previo (`legacy/execute.py`) que mandaba el XML de
-Nmap en crudo a un LLM local (Ollama) y escribía un `.txt`. Este proyecto
-separa claramente los datos (modelo de dominio propio, con los CWE/CVE que
-ya trae Nuclei) de la narrativa (la IA explica y prioriza, pero no inventa
-identificadores ni tablas). Ver [docs/architecture.md](docs/architecture.md)
-para el porqué de cada decisión.
+- [Instalación rápida](#instalación-rápida-kalidebian)
+- [Tres formas de usarlo](#tres-formas-de-usarlo) — CLI, TUI, GUI web
+- [Programar la ejecución diaria](#programar-la-ejecución-diaria)
+- [Qué genera cada ejecución](#qué-genera-cada-ejecución)
+- [Por qué existe](#por-qué-existe)
+- [Documentación](#documentación)
+- [Desarrollo](#desarrollo)
 
 ## Instalación rápida (Kali/Debian)
 
@@ -36,6 +43,10 @@ cp config/config.example.yaml config/config.yaml   # ajusta allowed_targets
 cp .env.example .env                               # añade GROQ_API_KEY
 netreport doctor
 ```
+
+`netreport doctor` comprueba que `nmap`, `nuclei`, los permisos y al menos
+una clave de IA estén en orden antes de lanzar nada — ejecútalo una vez
+después de instalar, y cada vez que algo falle de forma rara.
 
 `netreport run`/`tui`/`web` necesitan privilegios de root (por `-sU`/`-O`
 de Nmap), y `sudo` no hereda el `PATH` del venv activado, así que
@@ -101,6 +112,15 @@ Ninguno de estos archivos se sube al repo (ver `.gitignore`): contienen
 IPs y hallazgos reales de tu laboratorio.
 
 Ver [docs/usage.md](docs/usage.md) y [docs/report-format.md](docs/report-format.md).
+
+## Por qué existe
+
+Sustituye a un script previo (`legacy/execute.py`) que mandaba el XML de
+Nmap en crudo a un LLM local (Ollama) y escribía un `.txt`. Este proyecto
+separa claramente los datos (modelo de dominio propio, con los CWE/CVE que
+ya trae Nuclei) de la narrativa (la IA explica y prioriza, pero no inventa
+identificadores ni tablas). Ver [docs/architecture.md](docs/architecture.md)
+para el porqué de cada decisión.
 
 ## Documentación
 
