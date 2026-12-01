@@ -2,57 +2,46 @@
   <title id="netreport-logo-title">netreport</title>
 
   <defs>
-    <radialGradient id="bg" cx="38%" cy="32%" r="85%">
-      <stop offset="0%" stop-color="#18406a"/>
+    <radialGradient id="bg" cx="50%" cy="46%" r="75%">
+      <stop offset="0%" stop-color="#143257"/>
       <stop offset="100%" stop-color="#081526"/>
     </radialGradient>
-    <linearGradient id="vine" x1="10%" y1="0%" x2="90%" y2="100%">
-      <stop offset="0%" stop-color="#bcd0ea"/>
-      <stop offset="55%" stop-color="#6f94c8"/>
-      <stop offset="100%" stop-color="#2f5588"/>
-    </linearGradient>
+    <radialGradient id="core" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#8be8b0"/>
+      <stop offset="100%" stop-color="#1e9e5c"/>
+    </radialGradient>
   </defs>
 
   <rect width="160" height="160" rx="30" fill="url(#bg)"/>
 
-  <!-- un único hilo "whiplash": asimétrico, de grosor variable, que se
-       enrosca sobre sí mismo como una vid - el trazo central del Art
-       Nouveau, no una retícula simétrica. -->
-  <path d="M 24 46
-           C 40 18, 72 8, 96 22
-           C 118 34, 122 58, 104 70
-           C 90 79, 70 74, 68 58
-           C 67 48, 76 42, 84 47
-           C 90 51, 89 60, 82 62
-           C 108 66, 134 82, 128 112
-           C 123 136, 94 146, 70 136
-           C 50 127, 44 102, 60 88
-           C 72 77, 90 82, 90 96
-           C 90 106, 78 110, 72 102"
-        fill="none" stroke="url(#vine)" stroke-width="5.5"
-        stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M 24 46
-           C 40 18, 72 8, 96 22
-           C 118 34, 122 58, 104 70
-           C 90 79, 70 74, 68 58
-           C 67 48, 76 42, 84 47
-           C 90 51, 89 60, 82 62
-           C 108 66, 134 82, 128 112
-           C 123 136, 94 146, 70 136
-           C 50 127, 44 102, 60 88
-           C 72 77, 90 82, 90 96
-           C 90 106, 78 110, 72 102"
-        fill="none" stroke="#dfe9f7" stroke-width="1.4"
-        stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+  <!-- rosetón de vitral: pétalos asimétricos de distinto tamaño y color,
+       cada uno una celda de "vidrio" delimitada por plomo grueso curvo -->
+  <g stroke="#0a1420" stroke-width="2.6" stroke-linejoin="round">
+    <path d="M 80 80 C 70 62, 68 40, 80 20 C 92 40, 90 62, 80 80 Z" fill="#2f6fb8"/>
+    <path d="M 80 80 C 98 70, 120 66, 138 78 C 124 94, 102 98, 80 80 Z" fill="#3a85c9"/>
+    <path d="M 80 80 C 96 94, 108 114, 102 138 C 82 132, 68 114, 80 80 Z" fill="#bb5a3c"/>
+    <path d="M 80 80 C 62 92, 40 98, 20 84 C 36 66, 58 64, 80 80 Z" fill="#2a5a94"/>
+    <path d="M 80 80 C 66 64, 58 44, 66 24 C 84 32, 92 52, 80 80 Z" fill="#5a9bd4"/>
+    <path d="M 80 80 C 100 76, 122 82, 134 102 C 114 112, 94 104, 80 80 Z" fill="#2f6fb8"/>
+    <path d="M 80 80 C 88 100, 86 122, 70 136 C 56 120, 60 98, 80 80 Z" fill="#8a3d2a"/>
+    <path d="M 80 80 C 60 82, 40 76, 30 58 C 50 48, 70 56, 80 80 Z" fill="#3a85c9"/>
+  </g>
 
-  <!-- brotes: pequeñas hojas/gotas allí donde la vid se curva sobre
-       sí misma, asimétricas, nunca repetidas en espejo. -->
-  <path d="M 24 46 C 16 42, 14 50, 20 54 C 25 57, 30 52, 24 46 Z" fill="#e9c46a"/>
-  <path d="M 96 22 C 102 14, 110 18, 108 26 C 106 33, 97 30, 96 22 Z" fill="#e9c46a"/>
-  <path d="M 128 112 C 138 110, 140 120, 132 124 C 125 127, 122 117, 128 112 Z" fill="#e9c46a"/>
-  <path d="M 60 88 C 50 84, 46 92, 53 97 C 59 101, 65 94, 60 88 Z" fill="#e9c46a"/>
+  <!-- arcos de plomo que cruzan el rosetón, como un vitral circular real -->
+  <g fill="none" stroke="#0a1420" stroke-width="2.6">
+    <path d="M 80 20 C 110 24, 134 48, 138 78"/>
+    <path d="M 138 78 C 134 108, 118 126, 102 138"/>
+    <path d="M 102 138 C 76 142, 54 134, 40 118"/>
+    <path d="M 40 118 C 22 102, 16 86, 20 84"/>
+    <path d="M 20 84 C 22 56, 42 34, 66 24"/>
+    <path d="M 66 24 C 74 22, 80 20, 80 20"/>
+  </g>
 
-  <!-- el host bajo análisis: donde la vid se enrosca sobre el centro -->
-  <circle cx="82" cy="62" r="9" fill="#081526" stroke="#22c55e" stroke-width="2.4"/>
-  <circle cx="82" cy="62" r="3.4" fill="#22c55e"/>
+  <!-- núcleo: el pulso del radar, como la pieza de vidrio central del
+       rosetón -->
+  <circle cx="80" cy="80" r="13" fill="url(#core)" stroke="#0a1420" stroke-width="2.6"/>
+  <circle cx="80" cy="80" r="13" fill="none" stroke="#8be8b0" stroke-width="1.6" opacity="0.6">
+    <animate attributeName="r" values="13;26;13" dur="2.6s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.6;0;0.6" dur="2.6s" repeatCount="indefinite"/>
+  </circle>
 </svg>
